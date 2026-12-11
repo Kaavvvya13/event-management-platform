@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Registration {
+  id        String   @id @default(uuid())
+  eventName String
+  name      String
+  email     String
+  phone     String
+  date      DateTime @default(now())
+  status    String   @default("Confirmed")
+  ticket    String   @default("General")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([eventName])
+  @@index([email])
+}
